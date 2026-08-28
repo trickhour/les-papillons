@@ -1,0 +1,1 @@
+Téléverser tous les fichiers de ce dossier à la racine du dépôt GitHub les-papillons, puis activer GitHub Pages sur la branche main / root.

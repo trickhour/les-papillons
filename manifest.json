@@ -1,0 +1,22 @@
+{
+  "id": "les-papillons-cpe",
+  "name": "Les Papillons • CPE",
+  "short_name": "Papillons",
+  "description": "Application éducative interactive du groupe Les Papillons au CPE.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#f7f5ff",
+  "theme_color": "#7c4dff",
+  "lang": "fr-CA",
+  "categories": [
+    "education",
+    "productivity"
+  ]
+}

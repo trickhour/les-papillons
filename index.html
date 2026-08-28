@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c4dff"><title>Les Papillons • CPE</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="installBanner" style="display:none;position:sticky;top:0;z-index:40;background:#fff7ed;border-bottom:1px solid #fed7aa;padding:10px 12px;font-family:system-ui">
+  <div style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap">
+    <strong>📲 Installer Les Papillons sur ce téléphone</strong>
+    <button id="installAppBtn" style="border:0;border-radius:10px;padding:10px 14px;background:#7c4dff;color:white;font-weight:700">Installer</button>
+    <button id="dismissInstallBtn" aria-label="Fermer" style="border:0;background:transparent;font-size:20px">×</button>
+  </div>
+</div>
+
+<header class="topbar"><div><div class="brand">🦋 Les Papillons</div><div class="subtitle">CPE • 2 à 3 ans • 8 enfants</div></div><button id="lockBtn" class="iconbtn">🔒</button></header>
+<main id="app"></main>
+<nav class="bottomnav" id="bottomnav">
+<button data-view="today">☀️<span>Aujourd’hui</span></button><button data-view="children">🦋<span>Enfants</span></button><button data-view="quickobs">✅<span>Obs. éclair</span></button><button data-view="activities">🧩<span>Activités</span></button><button data-view="more">☰<span>Plus</span></button>
+</nav>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<script src="documents_embedded.js"></script><script src="activities_data.js"></script><script src="app.js"></script>
+
+<script>
+(function(){
+  let deferredPrompt=null;
+  const banner=document.getElementById('installBanner');
+  const installBtn=document.getElementById('installAppBtn');
+  const dismiss=document.getElementById('dismissInstallBtn');
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault(); deferredPrompt=e; banner.style.display='block';
+  });
+  installBtn.addEventListener('click',async()=>{
+    if(!deferredPrompt){alert('Dans Chrome : menu ⋮ puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».');return;}
+    deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; banner.style.display='none';
+  });
+  dismiss.addEventListener('click',()=>banner.style.display='none');
+  window.addEventListener('appinstalled',()=>banner.style.display='none');
+})();
+</script>
+</body></html>
